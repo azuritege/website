@@ -1,27 +1,22 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router';
 
 import Home from './routes/home.tsx';
+import Editor from './routes/editor.tsx';
 
 function App() {
     return (
         <BrowserRouter>
             <nav>
-                <img src={"/icons/logo.svg"}></img>
+                <span className={"icon icon-logo"}></span>
                 |
-                <Link to="/">Home</Link>
+                <Link to="/" aria-label="Home"><span className={"icon icon-home"}></span></Link>
+                <Link to="/editor" aria-label="Editor"><span className={"icon icon-editor"}></span></Link>
             </nav>
 
             <Routes>
                 <Route path="/" element={<Home />} />
+                <Route path="/editor" element={<Editor />} />
             </Routes>
-
-            <footer>
-                <span>Copyright &copy; 2026</span>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M8 0C12.4183 0 16 3.58172 16 8C16 12.4183 12.4183 16 8 16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0ZM3.46667 11.4667H12.8L8.13333 3.46667L3.46667 11.4667Z" fillRule="evenodd" clipRule="evenodd" fill="currentColor" />
-                </svg>
-                <span>Azurite</span>
-            </footer>
         </BrowserRouter>
     );
 }

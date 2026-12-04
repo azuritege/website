@@ -71,9 +71,32 @@ nav {
     gap: var(--space-normal);
 }
 
-nav img {
+nav a {
+    display: flex;
     height: 100%;
-    width: auto;
+}
+
+.icon {
+    height: 100%;
+    aspect-ratio: 1;
+
+    background-color: currentColor;
+
+    mask: var(--icon) center / contain no-repeat;
+}
+
+.icon-home {
+    --icon: url("/icons/home.svg");
+}
+
+.icon-editor {
+    --icon: url("/icons/editor.svg");
+}
+
+.icon-logo {
+    --icon: url("/icons/logo.svg");
+
+    color: var(--text-primary);
 }
 
 a:link,

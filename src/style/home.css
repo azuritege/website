@@ -26,6 +26,7 @@ hr {
 
 .section.header {
     position: relative;
+    position: relative;
     height: calc(100dvh - 40px - var(--space-normal));
 
     text-align: center;
@@ -63,6 +64,26 @@ hr {
     flex-shrink: 0;
     width: 128px;
     height: 128px;
+
+    color: var(--text-primary);
+    background-color: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+.icon-accessibility {
+    --icon: url("/icons/home/accessibility.svg");
+}
+
+.icon-speed {
+    --icon: url("/icons/home/speed.svg");
+}
+
+.icon-ecs {
+    --icon: url("/icons/home/ecs.svg");
+}
+
+.icon-cost {
+    --icon: url("/icons/home/cost.svg");
 }
 
 .section.header .bg {
@@ -135,4 +156,22 @@ hr {
         width: 70%;
         height: 70%;
     }
+}
+
+.section.header .bg {
+    position: absolute;
+    inset: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: radial-gradient(
+        circle farthest-corner at center,
+        light-dark(#e6eef9, #05377e),
+        light-dark(#9cc3f5, #0e1b30)
+    );
+    border-radius: 32px;
+
+    z-index: -1;
 }
