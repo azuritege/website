@@ -124,15 +124,21 @@ footer svg {
     flex-shrink: 0;
 }
 
-::view-transition-group(root) {
+::view-transition-group(.page) {
+    animation-duration: var(--page-fade);
+    animation-timing-function: ease;
+}
+
+::view-transition-old(.page),
+::view-transition-new(.page) {
     animation-duration: var(--page-fade);
     animation-timing-function: ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    ::view-transition-group(root),
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
+    ::view-transition-group(.page),
+    ::view-transition-old(.page),
+    ::view-transition-new(.page) {
         animation: none;
     }
 }
