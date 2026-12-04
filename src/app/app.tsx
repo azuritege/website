@@ -9,8 +9,8 @@ function App() {
             <nav>
                 <span className={"icon icon-logo"}></span>
                 |
-                <Link to="/" aria-label="Home"><span className={"icon icon-home"}></span></Link>
-                <Link to="/editor" aria-label="Editor"><span className={"icon icon-editor"}></span></Link>
+                <Link to="/" aria-label="Home" viewTransition><span className={"icon icon-home"}></span></Link>
+                <Link to="/editor" aria-label="Editor" viewTransition><span className={"icon icon-editor"}></span></Link>
             </nav>
 
             <Routes>

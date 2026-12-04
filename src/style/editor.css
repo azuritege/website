@@ -1,11 +1,10 @@
 .content {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 
-    /* viewport minus the nav (40px) and the body padding (top and bottom) */
-    min-height: calc(100dvh - 40px - 2 * var(--space-normal));
+    min-height: calc(100dvh - var(--nav-height) - 2 * var(--space-normal));
 }
 
 .content h1.center {
