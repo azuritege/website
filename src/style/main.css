@@ -1,0 +1,104 @@
+@font-face {
+    font-family: "Inter";
+    font-feature-settings: 'liga' 1, 'calt' 1;
+
+    src: url("/fonts/Inter.woff2") format("woff2");
+}
+
+:root {
+    color-scheme: light dark;
+
+    --bg-canvas: light-dark(#f5f5f5, #121212);
+    --bg-panel: light-dark(#ffffff, #1a1a1a);
+    --bg-elevated: light-dark(#ebebeb, #242424);
+
+    --text-primary: light-dark(#121212, #f5f5f5);
+    --text-secondary: light-dark(#595959, #a3a3a3);
+    --text-muted: light-dark(#666666, #949494);
+
+    --border-subtle: light-dark(#e0e0e0, #2b2b2b);
+    --outline-default: light-dark(#cccccc, #3d3d3d);
+    --outline-focus: var(--accent);
+
+    --accent: light-dark(#0047AB, #529AFF);
+    --accent-hover: light-dark(#00337A, #85B7FF);
+    --text-on-accent: light-dark(#ffffff, #121212);
+
+    --danger: light-dark(#c42b31, #ff6369);
+    --danger-hover: light-dark(#a8222a, #ff8589);
+    --text-on-danger: light-dark(#ffffff, #121212);
+
+    --space-small: 4px;
+    --space-normal: 8px;
+    --radius-small: 4px;
+    --radius-normal: 8px;
+
+    --transition: 0.1s ease;
+}
+
+* {
+    user-select: none;
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    padding: var(--space-normal);
+
+    background-color: var(--bg-canvas);
+    color: var(--text-secondary);
+
+    font-family: Inter, system-ui;
+}
+
+h1 {
+    color: var(--text-primary);
+}
+
+nav {
+    background-color: var(--bg-panel);
+
+    border: 1px solid var(--outline-default);
+    border-radius: var(--space-normal);
+
+    padding: var(--space-normal);
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-normal);
+}
+
+nav img {
+    height: 100%;
+    width: auto;
+}
+
+a:link,
+a:visited {
+    color: var(--text-primary);
+    transition: color 0.1s ease;
+
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-normal);
+
+    padding: 32px var(--space-normal);
+
+    color: var(--text-muted);
+}
+
+footer svg {
+    flex-shrink: 0;
+}

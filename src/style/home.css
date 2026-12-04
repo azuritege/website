@@ -1,0 +1,138 @@
+:root {
+    --section-bg: var(--bg-elevated);
+    --section-border: var(--outline-default);
+}
+
+hr {
+    background-color: var(--outline-default);
+    border: none;
+
+    height: 1px;
+    margin-inline: 64px;
+}
+
+.section {
+    padding: 128px;
+}
+
+.section h1 {
+    margin-bottom: 8px;
+    font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2rem);
+}
+
+.section p {
+    font-size: clamp(1.125rem, 0.9rem + 1vw, 1.5rem);
+}
+
+.section.header {
+    position: relative;
+    height: calc(100dvh - 40px - var(--space-normal));
+
+    text-align: center;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-direction: column;
+}
+
+.section.header h1 {
+    font-weight: 800;
+
+    margin-bottom: 16px;
+    font-size: clamp(2.125rem, 1.5rem + 2.5vw, 3rem);
+}
+
+.section.right {
+    text-align: right;
+}
+
+.section:not(.header) {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+}
+
+.section.right {
+    flex-direction: row-reverse;
+}
+
+.section-icon {
+    flex-shrink: 0;
+    width: 128px;
+    height: 128px;
+}
+
+.section.header .bg {
+    position: absolute;
+    inset: 64px;
+    width: calc(100% - 128px);
+    height: calc(100% - 128px);
+
+    background: radial-gradient(circle farthest-corner at center, #05377E, #0E1B30);
+
+    z-index: -1;
+
+    border-radius: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.section.header .bg img {
+    display: flex;
+    justify-self: center;
+    align-self: center;
+
+    width: 50%;
+    height: 50%;
+    object-fit: contain;
+
+    filter: blur(16px);
+    opacity: 20%;
+}
+
+@media (max-width: 768px) {
+    hr {
+        margin-inline: 16px;
+    }
+
+    .section {
+        padding: 48px 24px;
+    }
+
+    .section p {
+        line-height: 1.5;
+    }
+
+    .section:not(.header),
+    .section.right {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    .section.right {
+        text-align: left;
+    }
+
+    .section-icon {
+        width: 80px;
+        height: 80px;
+    }
+
+    .section.header .bg {
+        inset: 16px;
+        width: calc(100% - 32px);
+        height: calc(100% - 32px);
+        border-radius: 24px;
+    }
+
+    .section.header .bg img {
+        width: 70%;
+        height: 70%;
+    }
+}
