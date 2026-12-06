@@ -2,7 +2,7 @@ name: Deploy static content to Pages
 
 on:
     push:
-        branches: ["main"]
+        branches: ["main", "develop"]
 
     workflow_dispatch:
 
@@ -19,25 +19,46 @@ jobs:
     build:
         runs-on: ubuntu-latest
         steps:
-            - name: Checkout
+            - name: Checkout main
               uses: actions/checkout@v4
+              with:
+                  ref: main
+                  path: main
+            - name: Checkout develop
+              uses: actions/checkout@v4
+              with:
+                  ref: develop
+                  path: develop
             - name: Set up Node
               uses: actions/setup-node@v4
               with:
                   node-version: lts/*
                   cache: "npm"
-            - name: Install dependencies
-              run: npm ci
-            - name: Build
-              run: npm run build
+                  cache-dependency-path: |
+                      main/package-lock.json
+                      develop/package-lock.json
+            - name: Build main (site root)
+              working-directory: main
+              run: |
+                  npm ci
+                  npm run build
+            - name: Build develop (served from /develop/)
+              working-directory: develop
+              run: |
+                  npm ci
+                  npx tsc -b
+                  npx vite build --base=/develop/
+                  node scripts/spa-fallback.mjs
+            - name: Put develop under /develop/
+              run: mv develop/dist main/dist/develop
             - name: List build output
-              run: ls -la dist
+              run: ls -la main/dist main/dist/develop
             - name: Setup Pages
               uses: actions/configure-pages@v5
             - name: Upload artifact
               uses: actions/upload-pages-artifact@v3
               with:
-                  path: ./dist
+                  path: ./main/dist
 
     deploy:
         needs: build

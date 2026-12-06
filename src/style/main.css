@@ -1,6 +1,8 @@
 @font-face {
     font-family: "Inter";
-    font-feature-settings: "liga" 1, "calt" 1;
+    font-feature-settings:
+        "liga" 1,
+        "calt" 1;
 
     src: url("/fonts/Inter.woff2") format("woff2");
 }
@@ -20,19 +22,55 @@
     --outline-default: light-dark(#cccccc, #3d3d3d);
     --outline-focus: var(--accent);
 
-    --accent: light-dark(#0047ab, #529aff);
-    --accent-hover: light-dark(#00337a, #85b7ff);
-    --text-on-accent: light-dark(#ffffff, #121212);
+    --accent: light-dark(#004cc0, #1a6dff);
+    --accent-hover: light-dark(#003ea3, #5c9aff);
+    --accent-subtle: light-dark(#004cc01f, #1a6dff2e);
+    --text-on-accent: #ffffff;
 
     --danger: light-dark(#c42b31, #ff6369);
     --danger-hover: light-dark(#a8222a, #ff8589);
     --text-on-danger: light-dark(#ffffff, #121212);
 
-    --space-small: 4px;
-    --space-normal: 8px;
-    --radius-small: 4px;
-    --radius-normal: 8px;
-    --nav-height: 40px;
+    --space-small: 6px;
+    --space-normal: 12px;
+    --space-medium: 16px;
+    --space-large: 24px;
+    --space-xlarge: 32px;
+    --space-huge: 48px;
+    --space-giant: 64px;
+    --space-max: 128px;
+
+    --radius-small: 6px;
+    --radius-normal: 12px;
+    --radius-large: 24px;
+    --radius-xlarge: 32px;
+
+    --border-width: 1px;
+
+    --font-small: 0.875rem;
+    --font-normal: 1rem;
+    --font-large: 1.125rem;
+    --font-xlarge: 1.5rem;
+    --font-heading: clamp(1.625rem, 1.2rem + 1.5vw, 2rem);
+    --font-body: clamp(1.125rem, 0.9rem + 1vw, 1.5rem);
+    --font-title: clamp(2.125rem, 1.5rem + 2.5vw, 3rem);
+
+    --button-size-small: 32px;
+    --button-size-normal: 48px;
+    --icon-button-size: 24px;
+    --nav-height: var(--button-size-normal);
+    --icon-size-medium: 80px;
+    --icon-size-large: 128px;
+
+    --icon-size-small: 20px;
+    --focus-width: 2px;
+    --backdrop: rgb(0 0 0 / 50%);
+    --button-min-width: 80px;
+    --panel-scale-from: 0.9;
+
+    --anchor-width: 2px;
+    --anchor-gap: 3px;
+    --popup-width: 480px;
 
     --transition: 0.1s ease;
     --page-fade: 0.3s;
@@ -42,19 +80,30 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+
+    -webkit-user-select: none;
     user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+input,
+textarea {
+    -webkit-user-select: text;
+    user-select: text;
 }
 
 body {
     padding: var(--space-normal);
 
-    background-color: var(--bg-canvas);
     color: var(--text-secondary);
-
     font-family: Inter, system-ui;
+
+    background-color: var(--bg-canvas);
 }
 
-h1 {
+h1,
+h2 {
     color: var(--text-primary);
 }
 
@@ -69,16 +118,122 @@ a:hover {
     color: var(--accent-hover);
 }
 
+nav,
+.panel,
+.tab-bar,
+.popup {
+    background-color: var(--bg-panel);
+    border: var(--border-width) solid var(--outline-default);
+    border-radius: var(--radius-normal);
+}
+
+button {
+    color: var(--text-secondary);
+    font: inherit;
+
+    background: none;
+    border: none;
+    border-radius: var(--radius-small);
+    cursor: pointer;
+    transition: color var(--transition);
+}
+
+button:hover {
+    color: var(--text-primary);
+}
+
+:focus-visible {
+    outline: var(--focus-width) solid var(--outline-focus);
+    outline-offset: var(--focus-width);
+}
+
+input,
+select {
+    padding: var(--space-small);
+
+    color: var(--text-primary);
+    font: inherit;
+
+    background-color: var(--bg-canvas);
+    border: none;
+    border-radius: var(--radius-small);
+    outline: var(--border-width) solid var(--outline-default);
+    transition:
+        background-color var(--transition),
+        outline-color var(--transition);
+    user-select: text;
+}
+
+input {
+    cursor: text;
+}
+
+select {
+    cursor: pointer;
+}
+
+input:hover,
+select:hover {
+    background-color: var(--accent-subtle);
+}
+
+input:focus-visible,
+select:focus-visible {
+    outline-offset: 0;
+}
+
+.button,
+.tree-add,
+.tool-group button,
+.popup-options button {
+    padding: var(--space-small);
+
+    color: var(--text-primary);
+    font: inherit;
+    text-align: center;
+
+    background-color: var(--bg-elevated);
+    outline: var(--border-width) solid var(--outline-default);
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+
+.button:hover,
+.tree-add:hover,
+.tool-group button:not(:disabled):hover,
+.popup-options button:hover {
+    background-color: var(--accent-subtle);
+}
+
+.button-danger {
+    color: var(--text-on-danger);
+    background-color: var(--danger);
+    outline: none;
+}
+
+.button-danger:hover {
+    color: var(--text-on-danger);
+    background-color: var(--danger-hover);
+}
+
+.icon,
+.section-icon {
+    background-color: currentcolor;
+    mask: var(--icon) center / contain no-repeat;
+}
+
 .icon {
     height: 100%;
     aspect-ratio: 1;
-
-    background-color: currentColor;
-    mask: var(--icon) center / contain no-repeat;
 }
 
 .icon-home {
     --icon: url("/icons/home.svg");
+}
+
+.icon-settings {
+    --icon: url("/icons/settings.svg");
 }
 
 .icon-editor {
@@ -91,17 +246,24 @@ a:hover {
     color: var(--text-primary);
 }
 
+#root {
+    display: flex;
+    flex-direction: column;
+
+    min-height: calc(100dvh - 2 * var(--space-normal));
+}
+
+#root:has(.editor) {
+    height: calc(100dvh - 2 * var(--space-normal));
+}
+
 nav {
     display: flex;
-    align-items: center;
     gap: var(--space-normal);
+    align-items: center;
 
     height: var(--nav-height);
     padding: var(--space-normal);
-
-    background-color: var(--bg-panel);
-    border: 1px solid var(--outline-default);
-    border-radius: var(--radius-normal);
 }
 
 nav a {
@@ -109,13 +271,24 @@ nav a {
     height: 100%;
 }
 
+main {
+    flex: 1;
+    min-height: 0;
+    margin-top: var(--space-normal);
+}
+
+main:has(> .editor) {
+    display: flex;
+    flex-direction: column;
+}
+
 footer {
     display: flex;
+    gap: var(--space-normal);
     align-items: center;
     justify-content: center;
-    gap: var(--space-normal);
 
-    padding: 32px var(--space-normal);
+    padding: var(--space-xlarge) var(--space-normal);
 
     color: var(--text-muted);
 }
@@ -124,11 +297,7 @@ footer svg {
     flex-shrink: 0;
 }
 
-::view-transition-group(.page) {
-    animation-duration: var(--page-fade);
-    animation-timing-function: ease;
-}
-
+::view-transition-group(.page),
 ::view-transition-old(.page),
 ::view-transition-new(.page) {
     animation-duration: var(--page-fade);

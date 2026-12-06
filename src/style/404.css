@@ -1,16 +1,16 @@
 .not-found {
     display: flex;
     flex-direction: column;
+    gap: var(--space-normal);
     align-items: center;
     justify-content: center;
-    gap: var(--space-normal);
 
-    min-height: calc(100dvh - var(--nav-height) - 2 * var(--space-normal));
+    min-height: var(--page-height);
 
     text-align: center;
 }
 
 .not-found h1 {
-    font-size: clamp(2.125rem, 1.5rem + 2.5vw, 3rem);
+    font-size: var(--font-title);
     font-weight: 800;
 }

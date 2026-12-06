@@ -21,7 +21,7 @@ function Pages() {
 
 function App() {
     return (
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
             <nav>
                 <span className={"icon icon-logo"}></span>
                 |
@@ -29,7 +29,9 @@ function App() {
                 <Link to="/editor" aria-label="Editor"><span className={"icon icon-editor"}></span></Link>
             </nav>
 
-            <Pages />
+            <main>
+                <Pages />
+            </main>
         </BrowserRouter>
     );
 }

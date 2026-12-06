@@ -1,28 +1,28 @@
 hr {
-    height: 1px;
-    margin-inline: 64px;
+    height: var(--border-width);
+    margin-inline: var(--space-giant);
 
     background-color: var(--outline-default);
     border: none;
 }
 
 .section {
-    padding: 128px;
+    padding: var(--space-max);
 }
 
 .section h1 {
     margin-bottom: var(--space-normal);
-    font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2rem);
+    font-size: var(--font-heading);
 }
 
 .section p {
-    font-size: clamp(1.125rem, 0.9rem + 1vw, 1.5rem);
+    font-size: var(--font-body);
 }
 
 .section:not(.header) {
     display: flex;
+    gap: var(--space-giant);
     align-items: center;
-    gap: 64px;
 }
 
 .section.right {
@@ -38,21 +38,20 @@ hr {
     align-items: center;
     justify-content: center;
 
-    min-height: calc(100dvh - var(--nav-height) - var(--space-normal));
+    min-height: var(--page-height);
 
     text-align: center;
 }
 
 .section.header h1 {
-    margin-bottom: 16px;
-
-    font-size: clamp(2.125rem, 1.5rem + 2.5vw, 3rem);
+    margin-bottom: var(--space-medium);
+    font-size: var(--font-title);
     font-weight: 800;
 }
 
 .section.header .bg {
     position: absolute;
-    inset: var(--space-normal) 0;
+    inset: 0;
     z-index: -1;
 
     background: radial-gradient(
@@ -60,17 +59,14 @@ hr {
         light-dark(#e6eef9, #05377e),
         light-dark(#9cc3f5, #0e1b30)
     );
-    border-radius: 32px;
+    border-radius: var(--radius-xlarge);
 }
 
 .section-icon {
     flex-shrink: 0;
-    width: 128px;
-    height: 128px;
-
+    width: var(--icon-size-large);
+    height: var(--icon-size-large);
     color: var(--text-primary);
-    background-color: currentColor;
-    mask: var(--icon) center / contain no-repeat;
 }
 
 .icon-accessibility {
@@ -91,11 +87,11 @@ hr {
 
 @media (max-width: 768px) {
     hr {
-        margin-inline: 16px;
+        margin-inline: var(--space-medium);
     }
 
     .section {
-        padding: 48px 24px;
+        padding: var(--space-huge) var(--space-large);
     }
 
     .section p {
@@ -105,8 +101,8 @@ hr {
     .section:not(.header),
     .section.right {
         flex-direction: column;
+        gap: var(--space-large);
         align-items: flex-start;
-        gap: 24px;
     }
 
     .section.right {
@@ -114,11 +110,11 @@ hr {
     }
 
     .section-icon {
-        width: 80px;
-        height: 80px;
+        width: var(--icon-size-medium);
+        height: var(--icon-size-medium);
     }
 
     .section.header .bg {
-        border-radius: 24px;
+        border-radius: var(--radius-large);
     }
 }
